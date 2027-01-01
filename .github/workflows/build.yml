@@ -1,0 +1,30 @@
+name: Build
+on:
+  workflow_dispatch:
+    inputs:
+      outcome:
+        description: What the run does
+        type: choice
+        options: [success, failure, long, approval]
+        default: success
+permissions: {}
+jobs:
+  build:
+    if: inputs.outcome != 'approval'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - env:
+          OUTCOME: ${{ inputs.outcome }}
+        run: |
+          case "$OUTCOME" in
+            failure) exit 1 ;;
+            long) sleep 4200 ;;
+          esac
+  approval:
+    if: inputs.outcome == 'approval'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: approval
+    steps:
+      - run: echo approved

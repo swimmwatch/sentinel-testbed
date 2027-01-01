@@ -1,0 +1,1 @@
+{ "name": "sentinel-testbed", "private": true, "description": "An old dependency on purpose. Never install it.", "dependencies": { "lodash": "4.17.20" } }
